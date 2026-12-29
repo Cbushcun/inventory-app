@@ -9,8 +9,8 @@ if not __package__:
 
 from logger import get_logger
 
-
 logger = get_logger(__name__)
+
 
 DATABASE_DIRECTORY = Path(__file__).resolve().parent
 DATABASE_FILENAME = Path(os.getenv("DB_FILENAME", "inventory.db"))
@@ -22,7 +22,7 @@ DATABASE_PATH = (
 
 
 def create_users_table(database_path: Path = DATABASE_PATH) -> None:
-    logger.debug("Ensuring users table exists in %s", database_path)
+    logger.debug(f"Ensuring users table exists in {database_path}")
     with closing(sqlite3.connect(database_path)) as connection:
         with connection:
             connection.execute(

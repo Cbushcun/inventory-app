@@ -4,6 +4,8 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+__all__ = ["get_logger"]
+
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 ENV_FILENAME = os.getenv("ENV_FILENAME") or ".env"
