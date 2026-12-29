@@ -1,13 +1,16 @@
 import os
 import sqlite3
+import sys
 from contextlib import closing
 from pathlib import Path
 
-from dotenv import load_dotenv
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from logger import get_logger
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-load_dotenv(PROJECT_ROOT / ".env.development")
+logger = get_logger(__name__)
 
 DATABASE_DIRECTORY = Path(__file__).resolve().parent
 DATABASE_FILENAME = Path(os.getenv("DB_FILENAME", "inventory.db"))
@@ -19,6 +22,7 @@ DATABASE_PATH = (
 
 
 def create_users_table(database_path: Path = DATABASE_PATH) -> None:
+    logger.debug("Ensuring users table exists in %s", database_path)
     with closing(sqlite3.connect(database_path)) as connection:
         with connection:
             connection.execute(
@@ -32,6 +36,7 @@ def create_users_table(database_path: Path = DATABASE_PATH) -> None:
                 )
                 """
             )
+    logger.info("Users table is ready")
 
 
 if __name__ == "__main__":
