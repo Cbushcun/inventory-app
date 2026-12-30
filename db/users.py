@@ -3,12 +3,12 @@ import sqlite3
 import sys
 from contextlib import closing
 from pathlib import Path
+from logger import get_logger
+
 
 # For running this script directly, ensure the parent directory is in the system path. Remove or comment out if it is not needed to test this file anymore.
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from logger import get_logger
 
 logger = get_logger(__name__)
 
