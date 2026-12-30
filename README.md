@@ -1,5 +1,5 @@
 # inventory-app
-Untitled full-stack inventory application based in python with a SQLite database for self-hosting capabilities and priority.
+Untitled full-stack inventory application based in python with a self-host focus through localized data management.
 
 > **Current scope:** This project is guided by a local-first development using an SQLite database to store data onto the host machine. Future iterations of the project will include Docker configurations for a reproducable build meant for self-hosting.
 
